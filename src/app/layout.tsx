@@ -20,7 +20,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://aevia-md.vercel.app"),
+  metadataBase: new URL("https://aevia-ebon.vercel.app"),
   title: {
     default: "Aevia — Physician-Guided Longevity",
     template: "%s · Aevia",
