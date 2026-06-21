@@ -1,26 +1,280 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ============================================================
+   AEVIA — "Verdant Meridian" design system
+   Botanical-luxury longevity. No cream, ever.
+   ============================================================ */
+
+@theme {
+  /* — Greens: graduated tonal ramp (depth) — */
+  --color-abyss: #06201a;     /* near-black green — deepest ground */
+  --color-pine: #0b2a22;      /* dark sections */
+  --color-forest: #123a2e;    /* primary dark surface */
+  --color-moss: #1d4c3c;      /* raised dark surface */
+  --color-jade: #2f7a5f;      /* living mid-tone, the vitality note */
+  --color-sage: #6aa78c;      /* soft green */
+  --color-haze: #c3d6c9;      /* pale mint for dark-bg accents */
+
+  /* — Light surfaces (cool porcelain, NOT cream) — */
+  --color-porcelain: #ecf1ec; /* primary light surface */
+  --color-paper: #f5f8f3;     /* lightest */
+  --color-mist: #e2e9e2;      /* light divider / card */
+
+  /* — Brass (apothecary accent, used sparingly) — */
+  --color-brass: #c6a961;
+  --color-brass-bright: #ddc488;
+  --color-brass-deep: #9b7e41;
+
+  /* — Ink (text) — */
+  --color-ink: #11201a;       /* text on light */
+  --color-ink-soft: #41544b;  /* muted text on light */
+  --color-ivorytext: #eef3ee; /* text on dark */
+  --color-muteddark: #9db3a6; /* muted text on dark */
+
+  /* — Motion — */
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+
+  /* — Radii — */
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.75rem;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-fraunces);
+  --font-body: var(--font-inter);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: auto; /* Lenis handles smoothness */
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: "ss01", "cv01";
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--color-brass);
+    color: var(--color-abyss);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display), Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    font-variation-settings: "opsz" 120, "SOFT" 0, "WONK" 0;
+  }
+
+  /* Thin custom scrollbar */
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: var(--color-paper); }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-sage);
+    border-radius: 999px;
+    border: 3px solid var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brass);
+    outline-offset: 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+  @media (min-width: 768px) {
+    .wrap { padding-inline: 2.5rem; }
+  }
+  .wrap-tight { max-width: 1080px; }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-body), sans-serif;
+    font-size: 0.72rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.26em;
+    color: var(--color-brass-deep);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 1.6rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.7;
+  }
+  .eyebrow.on-dark { color: var(--color-brass-bright); }
+  .eyebrow.centered::after {
+    content: "";
+    width: 1.6rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.7;
+  }
+
+  /* Display heading helper */
+  .display {
+    font-family: var(--font-display), Georgia, serif;
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+  }
+  .ital { font-style: italic; font-variation-settings: "opsz" 120, "SOFT" 60, "WONK" 1; }
+
+  /* Brass hairline that can be animated drawing in */
+  .hairline {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(90deg, transparent, var(--color-brass), transparent);
+    transform-origin: left center;
+  }
+  .hairline-solid { background: var(--color-brass); opacity: 0.5; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    font-family: var(--font-body), sans-serif;
+    font-weight: 500;
+    font-size: 0.95rem;
+    letter-spacing: 0.01em;
+    padding: 0.95rem 1.6rem;
+    border-radius: 999px;
+    transition: all 0.4s var(--ease-out-quint);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-brass {
+    background: var(--color-brass);
+    color: var(--color-abyss);
+  }
+  .btn-brass:hover {
+    background: var(--color-brass-bright);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 40px -12px rgba(198, 169, 97, 0.55);
+  }
+  .btn-forest {
+    background: var(--color-forest);
+    color: var(--color-ivorytext);
+  }
+  .btn-forest:hover {
+    background: var(--color-moss);
+    transform: translateY(-2px);
+  }
+  .btn-ghost {
+    border: 1px solid color-mix(in srgb, var(--color-brass) 55%, transparent);
+    color: inherit;
+    background: transparent;
+  }
+  .btn-ghost:hover {
+    background: color-mix(in srgb, var(--color-brass) 12%, transparent);
+    border-color: var(--color-brass);
+  }
+
+  /* Underline-grow link (apothecary style CTA) */
+  .link-arrow {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-weight: 500;
+    color: var(--color-brass-deep);
+  }
+  .link-arrow::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: -3px;
+    height: 1px; width: 100%;
+    background: currentColor;
+    transform: scaleX(0.32);
+    transform-origin: left;
+    transition: transform 0.45s var(--ease-out-quint);
+  }
+  .link-arrow:hover::after { transform: scaleX(1); }
+  .link-arrow svg { transition: transform 0.45s var(--ease-out-quint); }
+  .link-arrow:hover svg { transform: translateX(4px); }
+  .link-arrow.on-dark { color: var(--color-brass-bright); }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+
+  /* Film grain overlay — timeless-luxury texture */
+  .grain::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.04;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Soft brass radial glow */
+  .glow-brass {
+    background: radial-gradient(60% 60% at 50% 0%, color-mix(in srgb, var(--color-brass) 22%, transparent), transparent 70%);
+  }
+
+  .gradient-jade {
+    background: linear-gradient(135deg, var(--color-forest), var(--color-jade) 120%);
+  }
+
+  /* Marquee */
+  .marquee-track {
+    display: inline-flex;
+    white-space: nowrap;
+    will-change: transform;
+    animation: marquee 38s linear infinite;
+  }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+
+  /* Hide scrollbar on carousels */
+  .no-bar { scrollbar-width: none; -ms-overflow-style: none; }
+  .no-bar::-webkit-scrollbar { display: none; }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+/* Lenis smooth-scroll base rules */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: clip; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Aevia — Physician-Guided Longevity
 
-## Getting Started
+A conversion-focused, editorial e-commerce concept for a fictional physician-guided
+longevity / peptide practice. Built as a **portfolio piece by [NexenLabz](https://nexenlabz.com)**
+to demonstrate premium, CRO-driven design and front-end engineering for health,
+wellness, medspa, and telehealth clients.
 
-First, run the development server:
+> Aevia is a design concept. It is **not** a real medical provider and sells no
+> products. All copy, results, and claims are illustrative.
+
+## Design direction — "Verdant Meridian"
+
+A botanical-luxury system: a graduated deep-green ramp (pine → jade) anchored by a
+restrained brass apothecary accent and cool porcelain surfaces — deliberately **no
+cream/beige**. Editorial display type (Fraunces) paired with a quiet grotesque (Inter),
+film-grain texture, brass hairlines, and slow, velvet motion.
+
+## What's inside
+
+- **Homepage** — 14 conversion-tuned sections: emotional hero, trust marquee,
+  education/biology, founder authority, the practice, health pathways, signature
+  protocols, philosophy band, how-it-works, animated social proof, results carousel,
+  video-testimonial bento, why-choose, and a dual (call / chat) CTA.
+- **Product detail page** (`/products/[slug]`) — gallery, sticky buy box with
+  variant + quantity, benefits, science, comparison table, reviews, FAQ, cross-sell,
+  and a mobile sticky add-to-cart bar.
+- **Shop / PLP** (`/shop`) — filterable protocol grid by health pathway.
+- Fully responsive, accessible (reduced-motion aware), and branded 404.
+
+## Stack
+
+- Next.js 16 (App Router) · React 19 · TypeScript
+- Tailwind CSS v4
+- Framer Motion (scroll reveals) + Lenis (smooth scroll)
+
+## Develop
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Designed & built by **NexenLabz** — web, app, and UI/UX studio.
